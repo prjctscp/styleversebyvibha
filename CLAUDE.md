@@ -14,8 +14,32 @@ and collects payment by UPI or cash on delivery.
 
 ## Files
 
-- `styleverse-shop.html` — the entire site. HTML, CSS and JS in one file.
+- `styleverse-shop.html` — the entire site, and the canonical source file.
+  Edit this one.
+- `index.html` — an exact copy of `styleverse-shop.html`, regenerated before
+  every deploy. GitHub Pages serves whatever is at the repo root named
+  `index.html`, so this copy exists purely for that; never edit it directly.
 - `CLAUDE.md` — this file.
+- `logo.png` — the owner's original logo photo, used to regenerate
+  `BRAND_MONOGRAM`/`BRAND_WORDMARK` if the logo ever changes.
+
+## Deployment
+
+Live at **https://prjctscp.github.io/styleversebyvibha/** (GitHub Pages,
+repo `prjctscp/styleversebyvibha`, served from the `main` branch root).
+
+To publish an edit: `cp styleverse-shop.html index.html`, then
+`git add -A && git commit -m "..." && git push`. GitHub Pages rebuilds
+automatically within about a minute of a push — no separate deploy command.
+
+There is also a frozen Netlify site at `styleversebyvibha.netlify.app`,
+un-updated since 2026-08-02 — the `StyleVerseByVibha` Netlify team ran out
+of its billing-cycle deploy credits (production deploys blocked, but the
+site keeps serving its last successful deploy). Moved to GitHub Pages
+rather than pay/wait, since GitHub Pages has no such deploy-credit
+metering. Point a custom domain at GitHub Pages (not Netlify) once one is
+bought, unless the Netlify billing situation changes and Chandan prefers
+switching back.
 
 ## How it's organised
 
@@ -120,4 +144,4 @@ font, the signature divider, and card corners did:
 1. Replace the placeholder products with the real 20 SKUs and photos.
 2. Add cart persistence via `localStorage`.
 3. Compress and resize product images before they go in.
-4. Deploy to Netlify and point a custom domain at it.
+4. Point a custom domain at the GitHub Pages site (see Deployment above).
