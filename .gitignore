@@ -1,0 +1,11 @@
+# Local Netlify folder
+.netlify
+
+# Generated publish folder (auto-copied from styleverse-shop.html on deploy)
+public
+
+# macOS
+.DS_Store
+
+# Claude Code local skill files (tooling, not part of the site)
+.claude/
