@@ -162,6 +162,19 @@ button{font-family:var(--body);cursor:pointer;color:inherit}
 .ig-qr{margin-top:12px;display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
 .ig-qr img{width:176px;height:176px;background:#fff;padding:6px;border-radius:6px}
 .ig-qr span{font-size:11px;color:var(--mute)}
+
+#policies{inset:auto 0 0 0;max-height:92vh;transform:translateY(101%)}
+#policies.on{transform:none}
+@media(min-width:760px){#policies{inset:50% auto auto 50%;transform:translate(-50%,-46%) scale(.97);opacity:0;width:min(880px,92vw);max-height:88vh}
+  #policies.on{transform:translate(-50%,-50%);opacity:1}}
+.policy-body{padding:var(--pad)}
+.policy-sec{padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.policy-sec:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.policy-sec h3{font-family:var(--display);font-weight:500;font-size:21px;margin:0 0 10px}
+.policy-sec p{margin:0 0 10px;font-size:14px;line-height:1.6}
+.policy-sec ul{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.6}
+.policy-sec li{margin-bottom:6px}
+.policy-note{font-size:12px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -277,9 +290,11 @@ const SHOP = {
     <div><h4>Shop</h4><ul id="fCats"></ul></div>
     <div><h4>Help</h4><ul>
       <li><a href="#" id="fSize">Size guide</a></li>
-      <li>Shipping: 4–7 days, ₹79 (free over ₹999)</li>
-      <li>Returns: 7 days, unworn with tags</li>
-      <li>Refunds: to UPI within 3 working days</li>
+      <li><a href="#" class="fPolicy" data-p="shipping">Shipping Policy</a></li>
+      <li><a href="#" class="fPolicy" data-p="returns">Return &amp; Exchange</a></li>
+      <li><a href="#" class="fPolicy" data-p="billing">Billing Policy</a></li>
+      <li><a href="#" class="fPolicy" data-p="privacy">Privacy Policy</a></li>
+      <li><a href="#" class="fPolicy" data-p="terms">Terms &amp; Conditions</a></li>
     </ul></div>
   </div>
   <div class="foot-sub"><span id="copy"></span><span>Made with care in India</span></div>
@@ -301,6 +316,73 @@ const SHOP = {
   <div class="m-head"><h2>Your bag</h2><button class="x" id="xCart" aria-label="Close">&times;</button></div>
   <div id="cartBody"></div>
 </aside>
+
+<section class="modal" id="policies" role="dialog" aria-modal="true" aria-label="Policies">
+  <div class="m-head"><h2>Policies</h2><button class="x" id="xPolicies" aria-label="Close">&times;</button></div>
+  <div class="policy-body">
+
+    <div id="policy-shipping" class="policy-sec">
+      <h3>Shipping Policy</h3>
+      <p>We currently ship across India only.</p>
+      <ul>
+        <li>Delivery in 4–7 business days after your order is confirmed.</li>
+        <li>Shipping is ₹79, free on orders over ₹999.</li>
+        <li>Once your order is confirmed on WhatsApp and dispatched, we'll share tracking details there too.</li>
+        <li>Delivery times can vary a little by location, courier load, and during sale periods.</li>
+      </ul>
+    </div>
+
+    <div id="policy-returns" class="policy-sec">
+      <h3>Return &amp; Exchange Policy</h3>
+      <p>Not quite right? You can request a return within 7 days of delivery — just message us on WhatsApp.</p>
+      <ul>
+        <li>Items must be unworn, unwashed, with tags attached and in their original packaging.</li>
+        <li>Once we receive and check the return, your refund goes back to your UPI ID within 3 working days.</li>
+        <li>If we sent the wrong item or it arrived damaged, we cover the return shipping. Otherwise, return shipping is on the customer.</li>
+      </ul>
+    </div>
+
+    <div id="policy-billing" class="policy-sec">
+      <h3>Billing Policy</h3>
+      <p>We keep payment simple and don't process any card or bank details on this website.</p>
+      <ul>
+        <li>Pay by UPI (GPay, PhonePe, Paytm, or any UPI app) or Cash on Delivery.</li>
+        <li>All prices are in Indian Rupees (₹).</li>
+        <li>After you confirm your order on WhatsApp, we'll send a UPI payment request or confirm Cash on Delivery.</li>
+        <li>Refunds for approved returns go back to your original UPI ID within 3 working days.</li>
+      </ul>
+    </div>
+
+    <div id="policy-privacy" class="policy-sec">
+      <h3>Privacy Policy</h3>
+      <p>This site has no accounts, logins, or tracking. The only personal information we ever receive is what you send us directly when placing an order on WhatsApp — your name, phone number, and delivery address.</p>
+      <ul>
+        <li>We use this only to confirm, prepare, and deliver your order.</li>
+        <li>We share it only with the courier partner needed to deliver your package — never sold or given to anyone else.</li>
+        <li>We never see or store your card, bank, or UPI login details — payment happens directly in your own UPI app, or as cash on delivery.</li>
+        <li>You can ask us to delete your information at any time — just message us on WhatsApp or email <span class="polEmail"></span>.</li>
+      </ul>
+    </div>
+
+    <div id="policy-terms" class="policy-sec">
+      <h3>Terms &amp; Conditions</h3>
+      <p>By browsing or ordering from Styleverse by Vibha, you agree to these terms.</p>
+      <ul>
+        <li>Browsing and adding items to your bag doesn't place an order — an order is only confirmed once we reply to your WhatsApp message confirming stock and price.</li>
+        <li>Prices are in Indian Rupees and may change without notice; discounts shown are calculated automatically from the listed MRP.</li>
+        <li>Product photos are as accurate as we can make them, but colour and embroidery can vary slightly between pieces since many are handmade.</li>
+        <li>All content, photos, and the Styleverse by Vibha name and logo belong to us — please don't reuse them without asking.</li>
+        <li>We aren't responsible for delays or issues outside our control, like courier delays.</li>
+        <li>These terms are governed by Indian law, under the jurisdiction of Bathinda, Punjab.</li>
+      </ul>
+    </div>
+
+    <div class="policy-sec">
+      <p class="policy-note">Questions about any of this? Reach us at <span class="polPhone"></span> or <span class="polEmail"></span>, or message us on WhatsApp.</p>
+    </div>
+
+  </div>
+</section>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -329,6 +411,14 @@ $('fPhone').innerHTML=`<a href="tel:+${esc(SHOP.whatsapp)}">${esc(SHOP.phone)}</
 $('fAddress').textContent=SHOP.address;
 $('copy').textContent='© '+new Date().getFullYear()+' '+SHOP.brand;
 $('fSize').addEventListener('click',e=>{e.preventDefault();alert(SHOP.sizeGuide)});
+
+document.querySelectorAll('.polEmail').forEach(el=>el.textContent=SHOP.email);
+document.querySelectorAll('.polPhone').forEach(el=>el.textContent=SHOP.phone);
+document.querySelectorAll('.fPolicy').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  open($('policies'));
+  requestAnimationFrame(()=>document.getElementById('policy-'+a.dataset.p).scrollIntoView());
+}));
 
 const cats=["All",...new Set(SHOP.products.map(p=>p.cat))];
 $('filters').innerHTML=cats.map(c=>`<button class="pill" data-c="${esc(c)}" aria-pressed="${c==='All'}">${esc(c)}</button>`).join('');
@@ -382,7 +472,7 @@ $('hCta').addEventListener('click',()=>$('shop').scrollIntoView({behavior:'smoot
 function open(el){el.classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';}
 function shut(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));$('scrim').classList.remove('on');document.body.style.overflow='';}
 $('scrim').addEventListener('click',shut);
-$('xPdp').addEventListener('click',shut); $('xCart').addEventListener('click',shut);
+$('xPdp').addEventListener('click',shut); $('xCart').addEventListener('click',shut); $('xPolicies').addEventListener('click',shut);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 
 /* ---- product detail ---- */
